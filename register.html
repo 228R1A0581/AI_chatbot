@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        small {
+            font-size: 0.8rem;
+            display: block;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <h2>Register</h2>
+    <form method="POST">
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% endif %}
+        <input type="text" name="username" placeholder="Username" required />
+        
+        <input type="password" name="password" id="password" placeholder="Password" required oninput="validatePassword()" />
+        <small id="pwd-help" style="color: red;"></small>
+        
+        <button type="submit">Register</button>
+    </form>
+    <p>Already have an account? <a href="/login">Login</a></p>
+</div>
+
+<script>
+function validatePassword() {
+    const pwd = document.getElementById('password').value;
+    const help = document.getElementById('pwd-help');
+    const strong = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?#&])[A-Za-z\d@$!%*?#&]{8,}$/;
+
+    if (!strong.test(pwd)) {
+        help.innerText = "Password must be 8+ chars, include upper, lower, number & special char.";
+    } else {
+        help.innerText = "";
+    }
+}
+</script>
+</body>
+</html>

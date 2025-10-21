@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Customer Service Chatbot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  
+  <div class="dark-mode-toggle">
+    <span id="dark-mode-toggle-btn">🌙 Dark Mode</span>
+  </div>
+
+  <div class="chat-container">
+    <div class="chat-header">
+      <div class="bot-avatar">🤖</div>
+      <div>
+        <h2>AI Customer Service ChatBot</h2>
+        <div class="status-indicator">
+          
+          
+        </div>
+      </div>
+    </div>
+
+    <div id="chat-box">
+      <div class="message bot">
+        <div class="avatar">🤖</div>
+        <div class="bubble">Hello! I'm your customer service assistant. How can I help you today?</div>
+      </div>
+      <div class="message bot">
+        <div class="avatar">🤖</div>
+        <div class="bubble">You can ask me about orders, returns, products, or use the quick buttons below.</div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <input 
+        type="text" 
+        id="user-input" 
+        placeholder="Type your message..." 
+        autocomplete="off"
+      />
+      <button id="send-btn">➤</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="{{ url_for('static', filename='dark-mode.js') }}"></script>
+  <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>

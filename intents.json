@@ -1,0 +1,273 @@
+[
+  {
+  "intent": "Product_Recommendation",
+  "patterns": [
+    "I want to buy a watch",
+    "Which brand is better?",
+    "Suggest a good smartwatch",
+    "Best watch for fitness",
+    "Recommend smart watches"
+  ],
+  "responses": [
+    "We have top brands like Apple, Samsung, and Fitbit. Any specific features you're looking for?",
+    "Sure! Do you prefer a premium smartwatch like Apple Watch or a budget-friendly one like Amazfit?"
+  ]
+},
+
+  {
+    "intent": "Greeting",
+    "patterns": ["Hi", "Hello", "Good morning", "Good afternoon", "Hey there"],
+    "responses": ["Hello! How can I assist you today?", "Hi there! What can I do for you?"],
+    "context_set": "",
+    "context_filter": ""
+  },
+  {
+    "intent": "Goodbye",
+    "patterns": ["Bye", "Goodbye", "Talk to you later", "See you later"],
+    "responses": ["Goodbye! Have a great day!", "Thank you for visiting. Goodbye!"],
+    "context_set": "",
+    "context_filter": ""
+  },
+  {
+    "intent": "ThankYou",
+    "patterns": ["Thanks", "Thank you", "Thanks a lot", "I appreciate it"],
+    "responses": ["You're welcome! Glad I could help.", "Happy to assist!"],
+    "context_set": "",
+    "context_filter": ""
+  },
+  {
+    "intent": "Help_Request",
+    "patterns": ["I need help", "Can you help me", "Support", "I need assistance"],
+    "responses": ["Of course! How can I assist you today?", "Sure, I'm here to help. What do you need?"],
+    "context_set": "",
+    "context_filter": ""
+  },
+  {
+    "intent": "Human_Handoff",
+    "patterns": ["Talk to a human", "I want a customer representative", "Connect me to agent", "Live support"],
+    "responses": ["Certainly. I'll connect you to a live agent right away. Is there anything specific you’d like me to note?"],
+    "context_set": "handoff",
+    "context_filter": ""
+  },
+  {
+    "intent": "Order_Status_Request",
+    "patterns": ["Where is my order?", "Track my order", "Order status", "Check order status"],
+    "responses": ["Certainly! Could you please provide your order number?"],
+    "context_set": "order_status",
+    "context_filter": ""
+  },
+  {
+    "intent": "Order_Status_ProvideNumber",
+    "patterns": ["My order number is 12345", "It's 12345", "Order number 12345"],
+    "responses": ["Thank you. Let me check... Your order #12345 is currently **in transit** and expected to arrive by May 10th."],
+    "context_set": "",
+    "context_filter": "order_status"
+  },
+  {
+    "intent": "Order_Status_NoNumber",
+    "patterns": ["I don't have it", "I forgot the number", "I lost my receipt"],
+    "responses": ["No problem. Could you provide the email address you used for the order instead?"],
+    "context_set": "order_status_email",
+    "context_filter": "order_status"
+  },
+  {
+    "intent": "Order_Status_ProvideEmail",
+    "patterns": ["My email is user@example.com", "It's user@example.com"],
+    "responses": ["Thanks. I found your order. Your order #12345 is on its way and should arrive by May 10th."],
+    "context_set": "",
+    "context_filter": "order_status_email"
+  },
+  {
+    "intent": "Late_Delivery_Inquiry",
+    "patterns": ["My package is late", "Still not arrived", "Order delayed"],
+    "responses": ["I'm sorry for the delay. I'll check the tracking... It appears your order #12345 is delayed due to carrier issues. We apologize for the inconvenience and will ensure it reaches you as soon as possible."],
+    "context_set": "",
+    "context_filter": "order_status"
+  },
+  {
+    "intent": "Shipping_TimeInfo",
+    "patterns": ["How long does shipping take?", "Delivery time", "When will it arrive?"],
+    "responses": ["Standard shipping usually takes 5-7 business days. Expedited options are available at checkout if you need it sooner."],
+    "context_set": "",
+    "context_filter": ""
+  },
+  {
+    "intent": "Shipping_CostInfo",
+    "patterns": ["How much is shipping?", "Shipping cost", "Delivery fee"],
+    "responses": ["Shipping costs vary by location and weight. You can see the exact cost at checkout after entering your zip code."],
+    "context_set": "",
+    "context_filter": ""
+  },
+  {
+    "intent": "Cancel_Order_Request",
+    "patterns": ["I want to cancel my order", "Cancel order", "Stop my order"],
+    "responses": ["I'm sorry to hear that. Could you please provide your order number so I can assist with cancellation?"],
+    "context_set": "cancel_order",
+    "context_filter": ""
+  },
+  {
+    "intent": "Cancel_Order_ProvideNumber",
+    "patterns": ["My order number is 67890", "Order number 67890"],
+    "responses": ["Your order #67890 is eligible for cancellation. Would you like me to cancel it for you?"],
+    "context_set": "cancel_order_confirm",
+    "context_filter": "cancel_order"
+  },
+  {
+    "intent": "Cancel_Order_ConfirmYes",
+    "patterns": ["Yes, please cancel it", "Go ahead, cancel it", "Yes, cancel"],
+    "responses": ["Your order #67890 has been canceled. You will receive a confirmation email shortly and any charges will be refunded."],
+    "context_set": "",
+    "context_filter": "cancel_order_confirm"
+  },
+  {
+    "intent": "Cancel_Order_ConfirmNo",
+    "patterns": ["No, I changed my mind", "Don't cancel", "Not right now"],
+    "responses": ["Okay, your order will not be canceled. Let me know if there’s anything else I can help with."],
+    "context_set": "",
+    "context_filter": "cancel_order_confirm"
+  },
+  {
+    "intent": "Return_Initiate",
+    "patterns": ["I want to return an item", "How do I return", "exchange item", "Return order"],
+    "responses": ["Certainly. Could you please provide your order number or the email used to place the order?"],
+    "context_set": "return_process",
+    "context_filter": ""
+  },
+  {
+    "intent": "Return_ProvideOrder",
+    "patterns": ["Order number is 13579", "My order number is 13579"],
+    "responses": ["I see your order #13579. It's eligible for return within 30 days of receipt. Would you like a prepaid return label emailed to you or instructions on how to ship it back?"],
+    "context_set": "",
+    "context_filter": "return_process"
+  },
+  {
+    "intent": "payment_methods",
+    "patterns": [
+      "What payment options do you accept?",
+      "How can I pay?",
+      "Accepted payment methods?",
+      "Do you take credit cards?",
+      "Is PayPal accepted?"
+    ],
+    "responses": [
+      "We accept: Credit/Debit Cards, PayPal, Apple Pay, Google Pay, and Cash on Delivery",
+      "Payment options include Visa, Mastercard, PayPal, and COD"
+    ]
+  },
+  {
+    "intent": "payment_failure",
+    "patterns": [
+      "My payment failed",
+      "Transaction declined",
+      "Card not working",
+      "Payment didn't go through",
+      "Why was my card declined?",
+      "Payment isuue"
+    ],
+    "responses": [
+      "It looks like the payment didn’t go through. Please double-check if your card has enough funds, the CVV is entered correctly, and the expiry date is valid. Ready to give it another try?",
+      "If you're still having trouble, updating your billing address or reaching out to your bank can help. You might also consider using a different payment method to continue smoothly."
+    ],
+    "context_set": "awaiting_payment_retry"
+  },
+  {
+    "intent": "refund_status",
+    "patterns": [
+      "Where's my refund?",
+      "Refund not received",
+      "When will refund process?",
+      "How long for refund?",
+      "Refund status update"
+    ],
+    "responses": [
+      "Refunds take 5-7 business days. Please share your order ID:",
+      "Processing time: 5-7 days. Provide order number for status check"
+    ],
+    "context_filter": "refund_initiated"
+  },
+  {
+    "intent": "return_policy",
+    "patterns": [
+      "What's your return policy?",
+      "How do I return an item?",
+      "Exchange rules?",
+      "Can I return damaged products?",
+      "Return window duration?"
+    ],
+    "responses": [
+      "Returns within 30 days | Unopened items | Original packaging required",
+      "30-day return policy. Items must be unused with original tags"
+    ]
+  },
+  {
+    "intent": "delivery_time",
+    "patterns": [
+      "When will I get my order?",
+      "Delivery estimate?",
+      "How long for shipping?",
+      "Delivery timeframe",
+      "When is this arriving?"
+    ],
+    "responses": [
+      "Standard: 3-5 business days | Express: 1-2 days ($5 extra)",
+      "Delivery times: Regular 3-5 days, Express 24-48 hours"
+    ]
+  },
+  {
+    "intent": "cod_request",
+    "patterns": [
+      "Can I pay cash on delivery?",
+      "Do you offer COD?",
+      "Pay when delivered?",
+      "Cash payment option?",
+      "COD available?"
+    ],
+    "responses": [
+      "COD available for orders under $100. Confirm your order ID:",
+      "Cash on delivery available. Please share order number:"
+    ],
+    "context_set": "awaiting_order_id"
+  },
+  {
+    "intent": "contact_support",
+    "patterns": [
+      "Talk to real person",
+      "Customer service number",
+      "Contact support",
+      "Help desk phone",
+      "Live agent"
+    ],
+    "responses": [
+      "Call 1-800-XXX-XXXX (24/7) or email support@company.com",
+      "Phone support: 1-800-XXX-XXXX | Chat: Mon-Fri 9AM-9PM EST"
+    ]
+  },
+  {
+    "intent": "price_match",
+    "patterns": [
+      "Do you price match?",
+      "Match competitor price?",
+      "Will you beat prices?",
+      "Price guarantee?",
+      "Match lower price?"
+    ],
+    "responses": [
+      "We price match authorized retailers. Share product link:",
+      "Submit competitor's listing for price match review"
+    ]
+  },
+  {
+    "intent": "order_cancel",
+    "patterns": [
+      "Cancel my order",
+      "Need to cancel purchase",
+      "Stop my delivery",
+      "Cancel recent order",
+      "Prevent order shipment"
+    ],
+    "responses": [
+      "Please provide order ID for cancellation",
+      "Share order number to cancel immediately"
+    ]
+  }
+]
